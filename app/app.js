@@ -304,10 +304,19 @@
   $("helpBtn").addEventListener("click", () => { pauseAuto(); el.sheet.hidden = false; });
   $("sheetClose").addEventListener("click", () => (el.sheet.hidden = true));
   el.sheet.addEventListener("click", (e) => { if (e.target === el.sheet) el.sheet.hidden = true; });
-  $("resetBtn").addEventListener("click", () => {
-    const name = deckKey === "rs" ? "R / S" : "Chiral?";
-    if (!confirm(`Reset all progress for the ${name} deck?`)) return;
-    delete store.decks[deckKey]; save();
+  // two-tap reset (confirm() is blocked in some embedded viewers)
+  let resetArmed = null;
+  const resetBtn = $("resetBtn");
+  resetBtn.addEventListener("click", () => {
+    if (!resetArmed) {
+      resetBtn.textContent = "Tap again to erase this deck's progress";
+      resetArmed = setTimeout(() => { resetArmed = null; resetBtn.textContent = "Reset progress for this deck"; }, 3000);
+      return;
+    }
+    clearTimeout(resetArmed); resetArmed = null;
+    resetBtn.textContent = "Reset progress for this deck";
+    if (store.decks) delete store.decks[deckKey];
+    save();
     el.sheet.hidden = true; renderStats(); showCard(pickNext());
   });
 
