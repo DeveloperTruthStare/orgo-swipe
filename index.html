@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>OrgoSwipe</title>
+<meta name="description" content="Swipe flashcards for organic chemistry stereochemistry.">
+<meta name="theme-color" content="#101828">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="OrgoSwipe">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="mol.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="topbar">
+      <h1>Orgo<span>Swipe</span></h1>
+      <button id="helpBtn" class="icon-btn" aria-label="How to play">?</button>
+    </div>
+    <div class="tabs" role="tablist">
+      <button role="tab" data-deck="rs" class="tab">R / S</button>
+      <button role="tab" data-deck="chiral" class="tab">Chiral?</button>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="stStreak">0</b><small>streak</small></div>
+      <div class="stat"><b id="stAcc">–</b><small>accuracy</small></div>
+      <div class="stat"><b id="stMastered">0</b><small id="stMasteredLbl">mastered</small></div>
+    </div>
+  </header>
+
+  <main id="stage">
+    <div id="prompt" class="prompt"></div>
+    <div id="deckArea" class="deck-area">
+      <div id="cardBack" class="card back-card"></div>
+      <div id="card" class="card">
+        <div class="stamp stamp-left" id="stampL"></div>
+        <div class="stamp stamp-right" id="stampR"></div>
+        <div class="banner" id="banner"></div>
+        <svg class="mol" id="mol" viewBox="0 0 320 280" preserveAspectRatio="xMidYMid meet"></svg>
+        <div class="answer" id="answer"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="choices" id="choices">
+      <button class="choice left" id="btnL"><span class="arrow">←</span><span id="lblL">S</span></button>
+      <button class="choice right" id="btnR"><span id="lblR">R</span><span class="arrow">→</span></button>
+    </div>
+    <button class="next" id="btnNext" hidden>Next card <span class="arrow">→</span></button>
+  </footer>
+</div>
+
+<div id="sheet" class="sheet" hidden>
+  <div class="sheet-panel">
+    <button class="icon-btn close" id="sheetClose" aria-label="Close">×</button>
+    <h2>How to play</h2>
+    <p>Swipe the card (or tap the buttons). Missed cards come back sooner; cards you get right come back less often. A card is <b>mastered</b> after 3 correct answers in a row.</p>
+    <h3>R / S</h3>
+    <p><b>Swipe left = S</b>, <b>swipe right = R</b>.</p>
+    <ol>
+      <li>Rank the 4 groups on the chirality center by atomic number (CIP rules). Ties: go out to the next atoms; double bonds count twice.</li>
+      <li>Look at where the lowest priority (#4, often H) points.</li>
+      <li>Trace 1 → 2 → 3. Clockwise = R, counter-clockwise = S.</li>
+      <li><b>If #4 is on a wedge (toward you), reverse your answer.</b> If #4 is in the plane, swap it with the group on the dash, read the direction, then reverse.</li>
+    </ol>
+    <p>Hydrogens are often implied: a carbon with three drawn bonds has an H. If one of those bonds is a wedge, the H points back; if one is a dash, the H points toward you.</p>
+    <h3>Chiral?</h3>
+    <p><b>Swipe left = No (achiral)</b>, <b>swipe right = Yes (chiral)</b>.</p>
+    <ul>
+      <li>No chirality centers → usually achiral. Watch out: wedges on a carbon with two identical groups don't make it chiral.</li>
+      <li>Exactly one chirality center → chiral.</li>
+      <li>Two or more → chiral unless there is an internal mirror plane (meso).</li>
+    </ul>
+    <div class="sheet-actions">
+      <button id="resetBtn" class="danger">Reset progress for this deck</button>
+    </div>
+    <p class="fine">Works offline once it's loaded. On iPhone: Safari → Share → <b>Add to Home Screen</b>.</p>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
